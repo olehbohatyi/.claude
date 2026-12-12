@@ -13,6 +13,11 @@ shell-snapshots/
 telemetry/
 .last-cleanup
 .last-update-result.json
+.claude.json
+mcp-needs-auth-cache.json
+policy-limits.json*
+remote-settings.json*
+skills/.trash/
 
 # Personal local overrides (Claude Code auto-gitignores this too)
 settings.json
