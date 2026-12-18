@@ -1,0 +1,30 @@
+{
+  "_comment": "Example only. Copy to .claude/settings.json (shared) or .claude/settings.local.json (personal) and edit per project. Remove all _comment keys first.",
+  "permissions": {
+    "_comment_allow": "Pre-approve safe, read-only checks. Replace with your project's typecheck/test/lint commands.",
+    "allow": ["Bash(<typecheck command>)"],
+    "_comment_ask": "Always confirm actions that leave your machine.",
+    "ask": ["Bash(git push *)"],
+    "_comment_deny": "Secrets must never be read. Add generated or migration paths if edits there are forbidden, e.g. Edit(./<path>/**).",
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]
+  },
+  "hooks": {
+    "_comment_Stop": "Blocks the end of a turn until the check passes (exit code 2, stderr goes back to Claude). Replace with your project's check.",
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "<typecheck command> 1>&2 || exit 2" }
+        ]
+      }
+    ],
+    "_comment_PostToolUse": "Runs after every Edit/Write. Replace with your formatter, or delete this hook if you have none.",
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "f=$(jq -r '.tool_input.file_path') && <formatter command> \"$f\"" }
+        ]
+      }
+    ]
+  }
+}

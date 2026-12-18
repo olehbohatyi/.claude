@@ -23,3 +23,9 @@ disable-model-invocation: true
 3. Summarize merged PRs into CHANGELOG.md, one line each, user-facing changes only.
 4. Tag `v<new version>` and push the tag. CI publishes; never publish from your machine.
 ```
+
+## Notes
+
+- The "only write what Claude cannot find itself" rule applies to skills too.
+- `disable-model-invocation: true` means Claude cannot start the skill on its own; it runs only when you type `/<name>`.
+- Full copy of this example: [../assets/release-SKILL.md](../assets/release-SKILL.md).

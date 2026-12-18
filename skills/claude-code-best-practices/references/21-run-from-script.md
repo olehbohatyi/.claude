@@ -20,3 +20,5 @@ done
 ```
 
 Test on three files first, fix the prompt, then run the rest. Auto mode also works with `-p` via `--permission-mode auto`.
+
+In `-p` mode with `--permission-mode auto`, a classifier block denies that one action and Claude carries on. Repeated blocks do not pause the run as they do in a terminal. Read the repeated-block thresholds in the permission-modes docs before relying on it.
