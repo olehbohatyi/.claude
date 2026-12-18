@@ -1,36 +1,14 @@
-# Claude Code ephemeral / session / cache state — never version
-backups/
-cache/
-file-history/
-history.jsonl
-ide/
-list_files.txt
-plugins/
-projects/
-session-env/
-sessions/
-shell-snapshots/
-telemetry/
-.last-cleanup
-.last-update-result.json
-.claude.json
-mcp-needs-auth-cache.json
-policy-limits.json*
-remote-settings.json*
+# Allowlist: ignore everything at the root, then re-include what we version.
+# Use /* (not *) — git can't re-include a file whose parent folder is ignored.
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/skills/
+!/agents/
+!/commands/
+!/hooks/
+
+# Noise inside allowed folders
 skills/.trash/
-rm-guard/
-state/
-
-# Personal local overrides (Claude Code auto-gitignores this too)
-settings.json
-settings.local.json
-.credentials.json
-
-# --- OS-specific ---
-
-# macOS
 .DS_Store
-
-# Windows
-
-# Linux
