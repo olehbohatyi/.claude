@@ -34,3 +34,11 @@ You're reviewing code you didn't write. Compare the changed files against the sp
 check that every requirement is implemented and the listed edge cases have tests,
 and report only the gaps that affect correctness. Skip style.
 ```
+
+## Defaults
+
+- Broad codebase searches go to the built-in Explore agent.
+- Side tasks are forked while fork mode is on (the default).
+- Subagents Claude starts run in the background by default.
+- A custom agent limited to `Read, Grep, Glob` is limited by Claude Code, not by a prompt.
+- Good Haiku jobs: collecting files that import a module, checking links in docs.

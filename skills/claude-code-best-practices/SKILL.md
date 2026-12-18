@@ -1,6 +1,6 @@
 ---
 name: claude-code-best-practices
-description: Use when setting up, reviewing, or improving a Claude Code workflow. Covers CLAUDE.md, specific prompts, verification loops, hooks, permissions, sandboxing, skills, subagents, context and cost control, and unattended or scheduled runs. Trigger on Claude Code configuration, hooks, permissions, skills, subagents, CI, or "best practices".
+description: Use when setting up, reviewing, or improving a Claude Code workflow. Covers CLAUDE.md, specific prompts, verification loops, hooks, permissions, sandbox, auto mode, skills, subagents, worktrees, context and cost control, and unattended or scheduled runs. Trigger on Claude Code configuration, hooks, permissions, skills, subagents, CI, or "Claude Code best practices".
 ---
 
 # Claude Code Best Practices
@@ -38,11 +38,13 @@ Every instruction is either **non-deterministic** (Claude decides whether to fol
 | Preparing an unattended run | [references/20-unattended-runs.md](references/20-unattended-runs.md) |
 | Running Claude from a script or CI | [references/21-run-from-script.md](references/21-run-from-script.md) |
 | Starting runs on a schedule or event | [references/22-scheduled-event-runs.md](references/22-scheduled-event-runs.md) |
+| Running sessions in parallel (worktrees, `/batch`) | [references/23-parallel-sessions.md](references/23-parallel-sessions.md) |
+| Dropping advice current models no longer need | [references/24-what-you-can-stop-doing.md](references/24-what-you-can-stop-doing.md) |
 
 ## Ready-to-copy assets
 
 - [assets/CLAUDE.md](assets/CLAUDE.md) — short project memory template.
-- [assets/settings.json](assets/settings.json) — permissions plus Stop and PostToolUse hooks.
+- [assets/settings.example.json](assets/settings.example.json) — permissions (allow/ask/deny) plus Stop and PostToolUse hooks. Generic placeholders with `_comment` keys: fill in the `<...>` commands and delete every `_comment*` key before use.
 - [assets/reviewer.md](assets/reviewer.md) — read-only reviewer subagent.
 - [assets/release-SKILL.md](assets/release-SKILL.md) — manually invoked release skill.
 
@@ -53,3 +55,8 @@ Every instruction is either **non-deterministic** (Claude decides whether to fol
 3. Every task should have a check Claude can run and evidence it can show.
 4. Before an unattended run, define done, allowed actions, a stop limit, and a human approver.
 5. Keep context clean: `/clear` between unrelated tasks and `/compact` with a focus when needed.
+6. Defaults are good. Change one only when a task costs more time, tokens, or prompts than it should; run `/usage` first.
+7. Do not add setup the model no longer needs. See [references/24-what-you-can-stop-doing.md](references/24-what-you-can-stop-doing.md).
+8. The four usual failures map to: missing info (refs 01-07), no check (08-10), rule without exceptions (11-14), too costly (15-19).
+
+_Source: https://code.claude.com/docs/en/best-practices. Re-check it periodically; flags, defaults and model names change._

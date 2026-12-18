@@ -21,3 +21,7 @@ Permission rules decide what Claude may run, read, and fetch. `deny` rules hold 
 For OS-level limits, run `/sandbox`. It confines shell commands on macOS, Linux, and WSL2 and honors `Read` deny rules and `WebFetch(domain:...)` rules.
 
 Strict sandbox mode, under `/sandbox` → **Overrides**, disables retrying a blocked command outside the sandbox. Auto mode is a classifier and can be wrong; your "never" rules belong in deny rules or hooks.
+
+- By default Claude may still ask to retry a blocked command outside the sandbox; that goes through the normal permission flow. Strict mode turns the retry off.
+- Test deny rules: ask Claude to open `.env` with the `Read` tool; the call is blocked.
+- Starter file: [../assets/settings.example.json](../assets/settings.example.json).

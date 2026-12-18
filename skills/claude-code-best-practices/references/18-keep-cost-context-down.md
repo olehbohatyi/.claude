@@ -17,3 +17,7 @@ Run `/usage`. It breaks usage down by skill, subagent, plugin, and MCP server, a
 ## Cache lifetime
 
 About one hour on a subscription; five minutes on an API key, cloud provider, or usage credits. Subagents get five minutes unless changed. On the one-hour cache, a session past about 200K tokens that sits idle is compacted before the cache expires.
+
+## Context size
+
+Most current models have a 1M-token window with auto-compaction, so running out is rare; you mainly pay for context you do not need. Cache reads are discounted while warm and full price after expiry. `/compact` is itself a large request on a long session, more so after the cache expired. `/usage` works on Pro, Max, Ultra, Team, and Enterprise.

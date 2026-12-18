@@ -2,7 +2,7 @@
 
 | Location | Scope |
 |---|---|
-| `.claude/settings.local.json` | You, in this repo |
+| `.claude/settings.local.json` | You, in this repo. "Yes, and don't ask again" saves its rule here |
 | `~/.claude/settings.json` | You, everywhere |
 | `.claude/settings.json` | Everyone in the repo, once committed |
 | Managed settings | Entire organization, cannot be overridden |
