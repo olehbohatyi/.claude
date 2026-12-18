@@ -24,4 +24,4 @@ Strict sandbox mode, under `/sandbox` → **Overrides**, disables retrying a blo
 
 - By default Claude may still ask to retry a blocked command outside the sandbox; that goes through the normal permission flow. Strict mode turns the retry off.
 - Test deny rules: ask Claude to open `.env` with the `Read` tool; the call is blocked.
-- Starter file: [../assets/settings.json](../assets/settings.json).
+- Starter file: [../assets/settings.example.json](../assets/settings.example.json).

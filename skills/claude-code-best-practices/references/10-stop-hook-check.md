@@ -22,4 +22,4 @@ Test it by asking for a change that breaks a type. Claude receives the compiler 
 
 If the hook blocks eight consecutive stops with no tool call between them, Claude Code overrides the next block. Raise the cap with `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`.
 
-The harness can still end the turn despite a block: the block cap above, and structured Stop output that matches your schema. Ready-made version: [../assets/settings.json](../assets/settings.json).
+The harness can still end the turn despite a block: the block cap above, and structured Stop output that matches your schema. Ready-made version: [../assets/settings.example.json](../assets/settings.example.json).
