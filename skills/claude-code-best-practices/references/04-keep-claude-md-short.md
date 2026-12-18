@@ -27,6 +27,7 @@
 
 ## Maintenance
 
+- `/context all` in a session confirms Claude loaded the file.
 - `/init` generates a starting file. Remove most of it.
 - Stay under roughly 200 lines.
 - `/doctor` suggests cuts.
@@ -34,3 +35,5 @@
 - Personal preferences go in `CLAUDE.local.md`, which is gitignored.
 
 If Claude keeps ignoring a line, the file is too long or the rule belongs in a hook. Adding IMPORTANT rarely fixes it.
+
+A line like "always typecheck before you finish" works most of the time, not every time. To enforce it, use a `Stop` hook (ref 10). Keep only the command in `CLAUDE.md` so Claude can check as it goes.
