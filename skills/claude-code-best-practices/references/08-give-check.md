@@ -19,6 +19,4 @@ If the repo already has one, the most useful line in `CLAUDE.md` is the command 
 3. As a `Stop` hook: Claude Code blocks the end of the turn until the script passes (exceptions: the block cap and structured output, see ref 10).
 4. By a reviewer: `/code-review` reviews the diff in a fresh subagent.
 
-Always ask for evidence: the command and its output, or the screenshot. "All tests pass" alone is weak. For an unwatched session, use `/verify` to build and run the app.
-
-`/verify` has Claude build and run the app and look at the result, which catches problems tests and typechecks miss. Reading the evidence is faster than rerunning the check yourself.
+Always ask for evidence: the command and its output, or the screenshot. "All tests pass" alone is weak. For an unwatched session, use `/verify`: Claude builds and runs the app and looks at the result, which catches problems tests and typechecks miss. Reading the evidence is faster than rerunning the check yourself.

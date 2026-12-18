@@ -44,7 +44,7 @@ Every instruction is either **non-deterministic** (Claude decides whether to fol
 ## Ready-to-copy assets
 
 - [assets/CLAUDE.md](assets/CLAUDE.md) — short project memory template.
-- [assets/settings.example.json](assets/settings.example.json) — permissions (allow/ask/deny) plus Stop and PostToolUse hooks. Adjust the commands to the project.
+- [assets/settings.example.json](assets/settings.example.json) — permissions (allow/ask/deny) plus Stop and PostToolUse hooks. Generic placeholders with `_comment` keys: fill in the `<...>` commands and delete every `_comment*` key before use.
 - [assets/reviewer.md](assets/reviewer.md) — read-only reviewer subagent.
 - [assets/release-SKILL.md](assets/release-SKILL.md) — manually invoked release skill.
 
