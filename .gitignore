@@ -18,6 +18,8 @@ mcp-needs-auth-cache.json
 policy-limits.json*
 remote-settings.json*
 skills/.trash/
+rm-guard/
+state/
 
 # Personal local overrides (Claude Code auto-gitignores this too)
 settings.json
